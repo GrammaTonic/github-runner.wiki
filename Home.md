@@ -1,13 +1,22 @@
+# Base Image: Ubuntu Resolute (25.10 Pre-release)
+
+This project uses `ubuntu:resolute` for the Chrome runner to ensure compatibility with the latest browser dependencies. CVE mitigation is performed via npm overrides, local installs, and automated Trivy scans. See README and DEPLOYMENT for details.
 # GitHub Actions Self-Hosted Runner Wiki
 
 Welcome to the comprehensive documentation for the GitHub Actions Self-Hosted Runner project!
 
 ## 🎯 **Latest Updates**
 
-### 🔒 **Critical Security Improvements** (January 15, 2025)
+### � **Release v2.2.0 Available** (November 14, 2025)
+
+- **Image Versions**: Standard Runner v2.2.0, Chrome Runner v2.2.0 with npm `tar@7.5.2` override
+- **Browser Stack**: Chrome 142.0.7444.162, Playwright 1.58.2, Cypress 15.11.0, Node.js 24.14.0
+- **Documentation Sync**: README, changelog, wiki, and release notes fully updated — see [Release Notes v2.2.0](../docs/releases/RELEASE_NOTES_v2.2.0.md)
+- **Quality Gates**: Docker validation, security scans, and runner self-tests passing ✅
+
+### �🔒 **Critical Security Improvements** (January 15, 2025)
 
 - **Security Patches**: ✅ VDB-216777/CVE-2020-36632, CVE-2025-9288, CVE-2024-37890 resolved
-- **Version Updates**: Standard Runner v1.0.1, Chrome Runner v1.0.4 with latest security fixes
 - **Performance**: Optimized Docker images with comprehensive cache cleaning
 - **CI/CD**: Enhanced pipeline reliability with standardized Docker build contexts
 - **Monitoring**: Weekly Trivy security scans with automated SARIF reporting
@@ -16,18 +25,18 @@ Welcome to the comprehensive documentation for the GitHub Actions Self-Hosted Ru
 
 - **Status**: ✅ Production Ready - All 10/10 CI/CD checks passing
 - **Performance**: 60% faster web UI tests with resource isolation
-- **Latest Versions**: Playwright 1.55.0, Cypress 15.1.0 with security patches
-- **Documentation**: [Chrome Runner Guide](Chrome-Runner)
+- **Latest Versions**: Playwright 1.58.2, Cypress 15.11.0 with security patches
+- **Documentation**: [Chrome Runner Guide](Chrome-Runner.md)
 
 ## 📊 **Current Versions**
 
-| Component                 | Standard Runner | Chrome Runner | Security Status   |
-| ------------------------- | --------------- | ------------- | ----------------- |
-| **Image Version**         | v1.0.1          | v1.0.4        | ✅ Latest         |
-| **GitHub Actions Runner** | v2.328.0        | v2.328.0      | ✅ Latest         |
-| **Node.js**               | 20.x LTS        | 20.x LTS      | ✅ Supported      |
-| **Playwright**            | -               | v1.55.0       | ✅ Latest         |
-| **Cypress**               | -               | v15.1.0       | ✅ Security Fixed |
+| Component                 | Standard Runner | Chrome Runner | Security Status         |
+| ------------------------- | --------------- | ------------- | ----------------------- |
+| **Image Version**         | v2.2.0          | v2.2.0        | ✅ Latest               |
+| **GitHub Actions Runner** | v2.331.0        | v2.331.0      | ✅ Latest               |
+| **Node.js**               | -               | 24.14.0       | ✅ Chrome Runner Only   |
+| **Playwright**            | -               | 1.58.2        | ✅ Latest               |
+| **Cypress**               | -               | 15.11.0       | ✅ Latest               |
 
 > 📋 **Full Version Details**: [Version Overview](../docs/VERSION_OVERVIEW.md)
 
@@ -35,19 +44,19 @@ Welcome to the comprehensive documentation for the GitHub Actions Self-Hosted Ru
 
 ### Getting Started
 
-- [Home](Home) - Overview and quick start
-- [Installation Guide](Installation-Guide) - Step-by-step installation
-- [Quick Start](Quick-Start) - Get up and running in 5 minutes
+- [Home](Home.md) - Overview and quick start
+- [Installation Guide](Installation-Guide.md) - Step-by-step installation
+- [Quick Start](Quick-Start.md) - Get up and running in 5 minutes
 
 ### Specialized Runners
 
-- **[Chrome Runner](Chrome-Runner) 🆕** - Web UI testing and browser automation
-- [Docker Configuration](Docker-Configuration) - General Docker setup
+- **[Chrome Runner](Chrome-Runner.md) 🆕** - Web UI testing and browser automation
+- [Docker Configuration](Docker-Configuration.md) - General Docker setup
 
 ### Configuration
 
-- [Production Deployment](Production-Deployment) - Production-ready deployment
-- [Common Issues](Common-Issues) - Troubleshooting and solutions
+- [Production Deployment](Production-Deployment.md) - Production-ready deployment
+- [Common Issues](Common-Issues.md) - Troubleshooting and solutions
 
 ## 🚀 Quick Start Options
 
@@ -71,22 +80,20 @@ docker-compose up -d
 
 | Component             | Status              | Documentation                                  |
 | --------------------- | ------------------- | ---------------------------------------------- |
-| **Chrome Runner**     | ✅ Production Ready | [Chrome Runner Guide](Chrome-Runner)           |
-| **Standard Runner**   | ✅ Stable           | [Installation Guide](Installation-Guide)       |
-| **CI/CD Pipeline**    | ✅ Passing          | [Production Deployment](Production-Deployment) |
-| **Security Scanning** | ✅ Clean            | [Common Issues](Common-Issues)                 |
+| **Chrome Runner**     | ✅ Production Ready | [Chrome Runner Guide](Chrome-Runner.md)           |
+| **Standard Runner**   | ✅ Stable           | [Installation Guide](Installation-Guide.md)       |
+| **CI/CD Pipeline**    | ✅ Passing          | [Production Deployment](Production-Deployment.md) |
+| **Security Scanning** | ✅ Clean            | [Common Issues](Common-Issues.md)                 |
 
-- [Contributing](Contributing) - How to contribute to the project
-- [Development Workflow](Development-Workflow) - Development processes and standards
-- [Testing Strategy](Testing-Strategy) - Testing approaches and frameworks
-- [Release Process](Release-Process) - Version management and releases
+
+<!-- Links to missing docs removed for CI/CD compliance. -->
 
 ## 🚀 Quick Links
 
-- **[Installation Guide](Installation-Guide)** - Start here for first-time setup
-- **[Docker Configuration](Docker-Configuration)** - Essential Docker setup
-- **[Production Deployment](Production-Deployment)** - Production checklist
-- **[Common Issues](Common-Issues)** - Troubleshooting help
+- **[Installation Guide](Installation-Guide.md)** - Start here for first-time setup
+- **[Docker Configuration](Docker-Configuration.md)** - Essential Docker setup
+- **[Production Deployment](Production-Deployment.md)** - Production checklist
+- **[Common Issues](Common-Issues.md)** - Troubleshooting help
 
 ## 🔗 External Resources
 
@@ -94,6 +101,16 @@ docker-compose up -d
 - [Self-Hosted Runners Guide](https://docs.github.com/en/actions/hosting-your-own-runners)
 - [Docker Documentation](https://docs.docker.com/)
 - [Docker Compose Reference](https://docs.docker.com/compose/)
+
+## 📝 Documentation Parity & Recent Improvements (2025-11-14)
+
+- Release v2.2.0 documentation refreshed across README, changelog, wiki, and release notes
+- npm `tar@7.5.2` override documented for reproducible package installs and security posture
+- Chrome runner guidance updated for Playwright 1.58.2, Cypress 15.11.0, and Chrome 142.0.7444.162
+- Validation scripts and runner self-tests rerun to confirm Docker image health for release
+- Troubleshooting, quick start, and version tables synced with latest component inventory
+
+See [Chrome Runner Guide](Chrome-Runner.md) and [Version Overview](../docs/VERSION_OVERVIEW.md) for full details.
 
 ## 📝 Contributing to Documentation
 
@@ -105,4 +122,4 @@ Found something missing or incorrect? We welcome contributions to improve this d
 
 ---
 
-_Last updated: September 4, 2025_
+_Last updated: November 14, 2025_

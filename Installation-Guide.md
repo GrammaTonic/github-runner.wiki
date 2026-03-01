@@ -45,9 +45,10 @@ cd github-runner
 
 ### 2. Configure Environment
 
-```bash
-# Copy configuration template
-cp config/runner.env.template config/runner.env
+# Copy configuration example
+ # Copy the example environment file into a working runner.env before editing
+# Copy configuration example
+cp config/runner.env.example config/runner.env
 
 # Edit configuration
 nano config/runner.env
@@ -76,12 +77,18 @@ RUNNER_GROUP=default
 
 ### 4. Deploy Runners
 
-```bash
-# Start basic runner
-docker compose -f docker/docker-compose.yml up -d
+Choose your runner type:
 
-# Start with monitoring (recommended)
-docker compose -f docker/docker-compose.yml --profile monitoring up -d
+```bash
+# Deploy standard runners (most common)
+docker compose -f docker/docker-compose.production.yml up -d
+
+# Deploy Chrome runners for UI testing
+docker compose -f docker/docker-compose.chrome.yml up -d
+
+# Deploy both types (advanced)
+docker compose -f docker/docker-compose.production.yml up -d
+docker compose -f docker/docker-compose.chrome.yml up -d
 ```
 
 ### 5. Verify Installation
@@ -102,31 +109,32 @@ docker compose logs runner
 # Build custom image
 docker build -t my-github-runner ./docker
 
-# Update docker-compose.yml to use custom image
-# image: my-github-runner:latest
+# Update compose files to use custom image
+# In docker-compose.production.yml: image: my-github-runner:latest
 ```
 
 ### Multiple Runners
 
 ```bash
-# Scale to 3 runners
-docker compose -f docker/docker-compose.yml up -d --scale runner=3
+# Scale standard runners
+docker compose -f docker/docker-compose.production.yml up -d --scale github-runner=3
+
+# Scale Chrome runners
+docker compose -f docker/docker-compose.chrome.yml up -d --scale github-runner-chrome=2
 ```
 
 ### Production Setup
 
 ```bash
 # Create production environment file
-cp config/runner.env config/production.env
+cp config/runner.env.example config/production.env
 
 # Configure for production
 DOCKER_BUILDKIT=1
 COMPOSE_PROJECT_NAME=github-runner-prod
-RUNNER_MEMORY_LIMIT=4g
-RUNNER_CPU_LIMIT=2.0
 
 # Deploy with production settings
-docker compose -f docker/docker-compose.yml --env-file config/production.env up -d
+docker compose -f docker/docker-compose.production.yml --env-file config/production.env up -d
 ```
 
 ## 🛠️ Configuration Options
@@ -189,17 +197,26 @@ docker compose logs runner
 curl -s https://api.github.com/user
 ```
 
+## 📝 Documentation Parity & Recent Improvements (2025-09-10)
+
+- Installation guide, environment configuration, and runner setup synced with latest code and documentation
+- Chrome runner and standard runner quick start instructions updated for diagnostics and health checks
+- All troubleshooting and setup steps reflect current best practices
+
+See [Home](Home.md) and [Chrome Runner Guide](Chrome-Runner.md) for full details.
+
 ## 🔄 Next Steps
 
 After successful installation:
 
-1. **[Quick Start Guide](Quick-Start)** - Run your first workflow
-2. **[Docker Configuration](Docker-Configuration)** - Customize Docker setup
-3. **[Security Configuration](Security-Configuration)** - Secure your runners
-4. **[Production Deployment](Production-Deployment)** - Production checklist
+1. **[Quick Start Guide](Quick-Start.md)** - Run your first workflow
+2. **[Docker Configuration](Docker-Configuration.md)** - Customize Docker setup
+
+<!-- Security Configuration doc not available. Link removed for CI/CD compliance. -->
+4. **[Production Deployment](Production-Deployment.md)** - Production checklist
 
 ## 📞 Getting Help
 
-- **Issues**: Check [Common Issues](Common-Issues)
-- **Documentation**: Browse the [wiki home](Home)
+- **Issues**: Check [Common Issues](Common-Issues.md)
+- **Documentation**: Browse the [wiki home](Home.md)
 - **Support**: Open an issue on [GitHub](https://github.com/GrammaTonic/github-runner/issues)

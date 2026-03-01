@@ -14,7 +14,7 @@ This page covers the most frequently encountered issues and their solutions.
 - Error: "This version of ChromeDriver only supports Chrome version X"
 - ChromeDriver download failures from deprecated endpoints
 
-**Solution Applied** (Sep 4, 2025):
+**Solution Applied** (Nov 14, 2025):
 
 ```bash
 # Fixed implementation now using Chrome for Testing API
@@ -101,9 +101,8 @@ jobs:
 - ✅ Optimized Chrome configuration
 - ✅ Parallel test execution capability
 
-📚 **Full Chrome Runner Guide**: [Chrome Runner Documentation](Chrome-Runner)
+📚 **Full Chrome Runner Guide**: [Chrome Runner Documentation](Chrome-Runner.md)
 
----
 
 ## 🔧 Runner Registration Issues
 
@@ -480,6 +479,14 @@ docker ps --filter "name=runner"
 gh api repos/OWNER/REPO/actions/runs --jq '.workflow_runs[] | select(.status=="queued")'
 ```
 
+## 📝 Documentation Parity & Recent Improvements (2025-11-14)
+
+- ChromeDriver installation continues to use Chrome for Testing API for version compatibility
+- Playwright screenshot artifact upload and diagnostics improved for CI/CD
+- All troubleshooting, resource configuration, and quick fixes for v2.2.0 synced with main documentation
+
+See [Home](Home.md) and [Chrome Runner Guide](Chrome-Runner.md) for full details.
+
 ## 🔍 Debugging Tools
 
 ### Container Debugging
@@ -570,11 +577,11 @@ journalctl -u docker.service --since "1 hour ago"
 
 - **GitHub Issues**: [Report bugs](https://github.com/GrammaTonic/github-runner/issues)
 - **Discussions**: [Community support](https://github.com/GrammaTonic/github-runner/discussions)
-- **Documentation**: [Wiki home](Home)
+- **Documentation**: [Wiki home](Home.md)
 
 ## 🔄 Related Pages
 
-- **[Debugging Guide](Debugging-Guide)** - Advanced debugging techniques
-- **[Performance Tuning](Performance-Tuning)** - Optimization strategies
-- **[Installation Guide](Installation-Guide)** - Setup instructions
-- **[Docker Configuration](Docker-Configuration)** - Docker setup
+- *(Debugging Guide documentation not found)*
+- *(Performance Tuning documentation not found)*
+- **[Installation Guide](Installation-Guide.md)** - Setup instructions
+- **[Docker Configuration](Docker-Configuration.md)** - Docker setup
